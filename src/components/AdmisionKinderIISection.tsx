@@ -94,6 +94,17 @@ export default function AdmisionKinderIISection({ onBack }: AdmisionKinderIISect
         </div>
       </nav>
 
+      <section aria-label="Portada de admisión Kínder a I Medio">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="https://i.postimg.cc/vB4nPYx9/admisionfotocelular.jpg" />
+          <img
+            src="https://i.postimg.cc/Hn4kzRzz/fotoportadacomputador.jpg"
+            alt="Portada de admisión del Colegio SSCC Manquehue"
+            className="block h-auto w-full"
+          />
+        </picture>
+      </section>
+
       <section
         id="hero-admision"
         className={`mx-auto max-w-4xl px-4 py-16 transition-all duration-1000 sm:px-6 lg:px-8 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
@@ -116,13 +127,6 @@ export default function AdmisionKinderIISection({ onBack }: AdmisionKinderIISect
               Ingresa aquí
               <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />
             </a>
-          </div>
-          <div className="mb-8 flex justify-center">
-            <img
-              src="https://i.postimg.cc/W4y9DVsx/kinderprimeromedio.jpg"
-              alt="Admisión Kínder a I Medio"
-              className="h-auto max-w-full rounded-xl shadow-lg"
-            />
           </div>
         </div>
       </section>
