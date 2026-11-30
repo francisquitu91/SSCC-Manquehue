@@ -96,7 +96,7 @@ export default function AdmisionKinderIISection({ onBack }: AdmisionKinderIISect
 
       <section aria-label="Portada de admisión Kínder a I Medio">
         <picture>
-          <source media="(max-width: 767px)" srcSet="https://i.postimg.cc/vB4nPYx9/admisionfotocelular.jpg" />
+          <source media="(max-width: 767px)" srcSet="https://i.postimg.cc/8zFBKb8M/admisioncelular.jpg" />
           <img
             src="https://i.postimg.cc/Hn4kzRzz/fotoportadacomputador.jpg"
             alt="Portada de admisión del Colegio SSCC Manquehue"
