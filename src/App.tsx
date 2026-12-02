@@ -617,15 +617,6 @@ function App() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
-              <button
-                onClick={() => handlePageChange('historia-colegio')}
-                className="hidden sm:inline-flex group relative items-center justify-center px-8 py-3 text-sm font-bold text-white bg-transparent border-2 border-white rounded-none overflow-hidden transition-all duration-300 hover:bg-white hover:text-gray-800 drop-shadow-lg uppercase tracking-wide"
-              >
-                <span className="relative z-10 flex items-center">
-                  VER MÁS
-                </span>
-              </button>
-
               <AnnouncementInfoSection />
               
               <button

@@ -20,7 +20,7 @@ interface AnnouncementData {
 export default function AnnouncementInfoSection() {
   const [announcement, setAnnouncement] = useState<AnnouncementData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isMobilePopupOpen, setIsMobilePopupOpen] = useState(false);
+  const [isNoticeOpen, setIsNoticeOpen] = useState(false);
 
   useEffect(() => {
     fetchAnnouncement();
@@ -57,18 +57,18 @@ export default function AnnouncementInfoSection() {
     }
   };
 
-  const openMobilePopup = () => setIsMobilePopupOpen(true);
-  const closeMobilePopup = () => setIsMobilePopupOpen(false);
+  const openNotice = () => setIsNoticeOpen(true);
+  const closeNotice = () => setIsNoticeOpen(false);
 
   if (loading) {
     return (
       <button
         type="button"
         disabled
-        className="inline-flex items-center justify-center rounded-none border-2 border-white px-8 py-3 text-sm font-bold uppercase tracking-wide text-white drop-shadow-lg sm:hidden"
+        className="inline-flex max-w-[18rem] flex-col items-center justify-center rounded-none border-2 border-white px-6 py-3 text-center text-xs font-bold uppercase leading-tight tracking-wide text-white drop-shadow-lg sm:text-sm"
       >
         <Loader2 className="h-5 w-5 animate-spin text-white/90" />
-        <span className="ml-2">Ver aviso</span>
+        <span className="mt-1">Ver aviso</span>
       </button>
     );
   }
@@ -81,17 +81,17 @@ export default function AnnouncementInfoSection() {
     <>
       <button
         type="button"
-        onClick={openMobilePopup}
-        className="inline-flex max-w-[18rem] flex-col items-center justify-center rounded-none border-2 border-white px-4 py-3 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-white drop-shadow-lg transition-all duration-300 hover:bg-white hover:text-gray-800 sm:hidden"
+        onClick={openNotice}
+        className="inline-flex max-w-[18rem] flex-col items-center justify-center rounded-none border-2 border-white px-6 py-3 text-center text-xs font-bold uppercase leading-tight tracking-wide text-white drop-shadow-lg transition-all duration-300 hover:bg-white hover:text-gray-800 sm:text-sm"
       >
         <span className="text-[9px] leading-none opacity-90">Ver</span>
-        <span className="mt-1 whitespace-normal break-words text-[10px] leading-tight">
+        <span className="mt-1 whitespace-normal break-words leading-tight">
           {announcement.title}
         </span>
       </button>
 
-      {isMobilePopupOpen && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/55 p-4 sm:hidden">
+      {isNoticeOpen && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/55 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white shadow-2xl">
             <div className="flex items-start justify-between gap-3 border-b border-gray-100 px-5 py-4">
               <div className="min-w-0">
@@ -100,7 +100,7 @@ export default function AnnouncementInfoSection() {
               </div>
               <button
                 type="button"
-                onClick={closeMobilePopup}
+                onClick={closeNotice}
                 className="rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
               >
                 <X className="h-5 w-5" />
