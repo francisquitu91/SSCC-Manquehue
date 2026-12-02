@@ -3,7 +3,11 @@ import { driveRoutesSupabase } from './supabase';
 export const HOME_HERO_BUCKET = 'site-logos';
 export const HOME_HERO_FILENAME = 'site-home-hero';
 export const HOME_HERO_UPDATED_EVENT = 'site-hero-updated';
-export const HOME_HERO_DEFAULT_IMAGES = [
+export const HOME_HERO_COVER_IMAGE = 'https://i.postimg.cc/Hn4kzRzz/fotoportadacomputador.jpg';
+export const HOME_HERO_MOBILE_IMAGE = 'https://i.postimg.cc/8zFBKb8M/admisioncelular.jpg';
+export const HOME_HERO_DEFAULT_IMAGES = [HOME_HERO_COVER_IMAGE];
+export const HOME_HERO_AVAILABLE_IMAGES = [
+  HOME_HERO_COVER_IMAGE,
   'https://i.postimg.cc/4N3HzXdH/mjsscc.jpg',
   'https://i.postimg.cc/sg7jWLpM/hbasquetsscc.jpg',
   'https://i.postimg.cc/ydkYD8n8/voleysscc.jpg',

@@ -67,7 +67,14 @@ import ValoresManagement from './components/ValoresManagement';
 import AdmisionKinderIISection from './components/AdmisionKinderIISection';
 import CalendarioCicloSection from './components/CalendarioCicloSection';
 import AprendizajeCooperativoSection from './components/AprendizajeCooperativoSection';
-import { getHomeHeroBaseImages, getHomeHeroUrl, HOME_HERO_DEFAULT_IMAGES, HOME_HERO_UPDATED_EVENT } from './lib/siteHero';
+import {
+  getHomeHeroBaseImages,
+  getHomeHeroUrl,
+  HOME_HERO_COVER_IMAGE,
+  HOME_HERO_DEFAULT_IMAGES,
+  HOME_HERO_MOBILE_IMAGE,
+  HOME_HERO_UPDATED_EVENT,
+} from './lib/siteHero';
 
 const PAGE_PATHS: Record<string, string> = {
   home: '/inicio',
@@ -574,8 +581,17 @@ function App() {
             className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-1500 ease-in-out ${
               index === currentImageIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
-            style={{ backgroundImage: `url(${image})` }}
           >
+            <picture className="absolute inset-0">
+              {image === HOME_HERO_COVER_IMAGE && (
+                <source media="(max-width: 639px)" srcSet={HOME_HERO_MOBILE_IMAGE} />
+              )}
+              <img
+                src={image}
+                alt=""
+                className={`h-full w-full object-cover ${image === HOME_HERO_COVER_IMAGE ? 'object-top sm:object-center' : 'object-center'}`}
+              />
+            </picture>
             {/* Overlay negro solo para la tercera imagen */}
             {index === 2 && (
               <div className="absolute inset-0 bg-black/40" />
@@ -592,11 +608,11 @@ function App() {
         {/* Hero Section */}
         <main className="px-8 md:px-12 lg:px-16">
           <div className="text-left max-w-4xl">
-            <h1 className="text-white text-xl md:text-3xl lg:text-4xl font-bold mb-4 leading-tight tracking-wide drop-shadow-lg">
+            <h1 className="hidden text-white text-xl font-bold mb-4 leading-tight tracking-wide drop-shadow-lg sm:block md:text-3xl lg:text-4xl">
               ¿POR QUÉ ELEGIR<br />SAGRADOS CORAZONES<br />DE MANQUEHUE?
             </h1>
             
-            <p className="text-white text-xs md:text-sm lg:text-base mb-6 leading-relaxed font-medium max-w-2xl drop-shadow-md">
+            <p className="hidden text-white text-xs md:text-sm lg:text-base mb-6 leading-relaxed font-medium max-w-2xl drop-shadow-md sm:block">
               FORMACIÓN INTEGRAL – ESPIRITUALIDAD SSCC
             </p>
             

@@ -62,23 +62,14 @@ export default function AnnouncementInfoSection() {
 
   if (loading) {
     return (
-      <>
-        <div className="pointer-events-none absolute right-4 top-56 z-20 hidden w-[calc(100%-2rem)] max-w-xs sm:right-6 sm:top-64 sm:block sm:w-auto sm:max-w-[22rem]">
-          <div className="pointer-events-auto flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white shadow-2xl shadow-black/15 backdrop-blur-md">
-            <Loader2 className="h-5 w-5 animate-spin text-white/90" />
-            <span className="text-sm font-medium text-white/90">Cargando aviso...</span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={openMobilePopup}
-          className="inline-flex items-center justify-center rounded-none border-2 border-white px-8 py-3 text-sm font-bold uppercase tracking-wide text-white transition-all duration-300 hover:bg-white hover:text-gray-800 drop-shadow-lg sm:hidden"
-        >
-          <Loader2 className="h-5 w-5 animate-spin text-white/90" />
-          <span className="ml-2">Ver aviso</span>
-        </button>
-      </>
+      <button
+        type="button"
+        disabled
+        className="inline-flex items-center justify-center rounded-none border-2 border-white px-8 py-3 text-sm font-bold uppercase tracking-wide text-white drop-shadow-lg sm:hidden"
+      >
+        <Loader2 className="h-5 w-5 animate-spin text-white/90" />
+        <span className="ml-2">Ver aviso</span>
+      </button>
     );
   }
 
@@ -88,48 +79,10 @@ export default function AnnouncementInfoSection() {
 
   return (
     <>
-      <div className="pointer-events-none absolute right-4 top-56 z-20 hidden w-[calc(100%-2rem)] max-w-xs sm:right-6 sm:top-64 sm:block sm:w-auto sm:max-w-[22rem]">
-        <div className="pointer-events-auto overflow-hidden rounded-2xl border border-white/15 bg-white/10 text-white shadow-2xl shadow-black/15 backdrop-blur-md">
-          <div className="flex flex-col items-center gap-3 px-4 py-4 text-center sm:px-5 sm:py-4">
-            <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/65">Aviso activo</p>
-              <h2 className="text-sm font-semibold text-white sm:text-[15px]">{announcement.title}</h2>
-              <p className="max-w-[20rem] text-xs leading-relaxed text-white/80 sm:text-sm">
-                {announcement.message}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:flex-shrink-0">
-              {announcement.link_url && announcement.link_text && (
-                <a
-                  href={announcement.link_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-white/15"
-                >
-                  {announcement.link_text}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              )}
-
-              {announcement.document_url && (
-                <button
-                  onClick={handleProtectedDownload(announcement.document_url, announcement.document_name || 'documento')}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-slate-900 transition-transform hover:-translate-y-0.5"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  Descargar
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
       <button
         type="button"
         onClick={openMobilePopup}
-        className="inline-flex max-w-[18rem] flex-col items-center justify-center rounded-none border-2 border-white px-4 py-3 text-center text-[10px] leading-tight font-bold uppercase tracking-wide text-white transition-all duration-300 hover:bg-white hover:text-gray-800 drop-shadow-lg sm:hidden"
+        className="inline-flex max-w-[18rem] flex-col items-center justify-center rounded-none border-2 border-white px-4 py-3 text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-white drop-shadow-lg transition-all duration-300 hover:bg-white hover:text-gray-800 sm:hidden"
       >
         <span className="text-[9px] leading-none opacity-90">Ver</span>
         <span className="mt-1 whitespace-normal break-words text-[10px] leading-tight">
@@ -155,10 +108,9 @@ export default function AnnouncementInfoSection() {
             </div>
 
             <div className="space-y-4 px-5 py-4">
-              <p className="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap">
+              <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
                 {announcement.message}
               </p>
-
               <div className="flex flex-col gap-2">
                 {announcement.document_url && (
                   <button
@@ -170,7 +122,6 @@ export default function AnnouncementInfoSection() {
                     Descargar adjunto
                   </button>
                 )}
-
                 {announcement.link_url && announcement.link_text && (
                   <a
                     href={announcement.link_url}

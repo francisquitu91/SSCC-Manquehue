@@ -6,6 +6,7 @@ import {
   emitHomeHeroUpdated,
   getHomeHeroBaseImages,
   getHomeHeroUrl,
+  HOME_HERO_AVAILABLE_IMAGES,
   HOME_HERO_DEFAULT_IMAGES,
   HOME_HERO_FILENAME,
   saveHomeHeroBaseImages,
@@ -242,14 +243,18 @@ const LogoManagement: React.FC<LogoManagementProps> = ({ onNavigate }) => {
     });
   };
 
-  const removeHeroBaseImage = (index: number) => {
+  const toggleHeroBaseImage = (imageUrl: string, checked: boolean) => {
+    if (!checked && heroBaseImages.length <= 1) {
+      alert('La portada debe tener al menos una imagen activa.');
+      return;
+    }
+
     setHeroBaseImages((prev) => {
-      if (prev.length <= 1) {
-        alert('La portada debe tener al menos una imagen base.');
-        return prev;
+      if (checked) {
+        return prev.includes(imageUrl) ? prev : [...prev, imageUrl];
       }
 
-      return prev.filter((_, idx) => idx !== index);
+      return prev.filter((url) => url !== imageUrl);
     });
   };
 
@@ -269,6 +274,8 @@ const LogoManagement: React.FC<LogoManagementProps> = ({ onNavigate }) => {
   const handleResetHeroBaseImages = () => {
     setHeroBaseImages(HOME_HERO_DEFAULT_IMAGES);
   };
+
+  const availableHeroImages = Array.from(new Set([...HOME_HERO_AVAILABLE_IMAGES, ...heroBaseImages]));
 
   if (loading) {
     return (
@@ -426,52 +433,60 @@ const LogoManagement: React.FC<LogoManagementProps> = ({ onNavigate }) => {
             </div>
 
             <div className="mb-4">
-              <p className="text-sm font-medium text-gray-700 mb-2">Fotos base actualmente activas en la portada</p>
+              <p className="text-sm font-medium text-gray-700 mb-2">
+                Fotos disponibles para la portada ({heroBaseImages.length} activas)
+              </p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {heroBaseImages.map((imageUrl, index) => (
-                  <div key={`${imageUrl}-${index}`} className="relative rounded-lg overflow-hidden border border-gray-200 bg-white">
-                    <img
-                      src={imageUrl}
-                      alt={`Portada base ${index + 1}`}
-                      className="w-full h-24 object-cover"
-                    />
-                    <div className="px-2 py-1 text-xs text-gray-600 bg-gray-50 border-t border-gray-200 flex items-center justify-between gap-2">
-                      <span>Base {index + 1}</span>
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => moveHeroBaseImage(index, 'up')}
-                          disabled={index === 0}
-                          className="px-1.5 py-0.5 rounded border border-gray-300 text-gray-700 disabled:opacity-40"
-                          title="Mover arriba"
-                        >
-                          ↑
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => moveHeroBaseImage(index, 'down')}
-                          disabled={index === heroBaseImages.length - 1}
-                          className="px-1.5 py-0.5 rounded border border-gray-300 text-gray-700 disabled:opacity-40"
-                          title="Mover abajo"
-                        >
-                          ↓
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => removeHeroBaseImage(index)}
-                          disabled={heroBaseImages.length <= 1}
-                          className="px-1.5 py-0.5 rounded border border-red-300 text-red-700 disabled:opacity-40"
-                          title="Eliminar"
-                        >
-                          ✕
-                        </button>
+                {availableHeroImages.map((imageUrl) => {
+                  const activeIndex = heroBaseImages.indexOf(imageUrl);
+                  const isActive = activeIndex !== -1;
+
+                  return (
+                    <div key={imageUrl} className="relative rounded-lg overflow-hidden border border-gray-200 bg-white">
+                      <img
+                        src={imageUrl}
+                        alt="Imagen disponible para la portada"
+                        className="w-full h-24 object-cover"
+                      />
+                      <div className="px-2 py-1 text-xs text-gray-600 bg-gray-50 border-t border-gray-200 flex items-center justify-between gap-2">
+                        <label className="flex items-center gap-1.5">
+                          <input
+                            type="checkbox"
+                            checked={isActive}
+                            onChange={(event) => toggleHeroBaseImage(imageUrl, event.target.checked)}
+                            aria-label={`${isActive ? 'Desactivar' : 'Activar'} imagen de portada`}
+                          />
+                          <span>{isActive ? `Activa ${activeIndex + 1}` : 'Desactivada'}</span>
+                        </label>
+                        {isActive && (
+                          <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => moveHeroBaseImage(activeIndex, 'up')}
+                            disabled={activeIndex === 0}
+                            className="px-1.5 py-0.5 rounded border border-gray-300 text-gray-700 disabled:opacity-40"
+                            title="Mover arriba"
+                          >
+                            ↑
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveHeroBaseImage(activeIndex, 'down')}
+                            disabled={activeIndex === heroBaseImages.length - 1}
+                            className="px-1.5 py-0.5 rounded border border-gray-300 text-gray-700 disabled:opacity-40"
+                            title="Mover abajo"
+                          >
+                            ↓
+                          </button>
+                          </div>
+                        )}
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               <p className="text-xs text-gray-500 mt-2">
-                Si subes una portada personalizada, se mostrará primero y luego estas fotos base en este orden.
+                Desmarca las fotos que no quieras mostrar. Las fotos desactivadas se conservan y puedes volver a activarlas.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
