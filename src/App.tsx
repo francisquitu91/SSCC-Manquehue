@@ -608,14 +608,6 @@ function App() {
         {/* Hero Section */}
         <main className="px-8 md:px-12 lg:px-16">
           <div className="text-left max-w-4xl">
-            <h1 className="hidden text-white text-xl font-bold mb-4 leading-tight tracking-wide drop-shadow-lg sm:block md:text-3xl lg:text-4xl">
-              ¿POR QUÉ ELEGIR<br />SAGRADOS CORAZONES<br />DE MANQUEHUE?
-            </h1>
-            
-            <p className="hidden text-white text-xs md:text-sm lg:text-base mb-6 leading-relaxed font-medium max-w-2xl drop-shadow-md sm:block">
-              FORMACIÓN INTEGRAL – ESPIRITUALIDAD SSCC
-            </p>
-            
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <AnnouncementInfoSection />
               
