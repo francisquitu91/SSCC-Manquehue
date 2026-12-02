@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, X, Link as LinkIcon } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 
 interface PagosManagementProps {
   onBack: () => void;

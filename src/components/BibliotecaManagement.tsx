@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Save, Trash2, Plus, X, Upload, FileText, Download } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
-import { optimizeFile, validateFile } from '../lib/fileOptimization';
+import { ArrowLeft, Save, Trash2, Plus, X, Upload, FileText } from 'lucide-react';
+import { driveRoutesSupabase } from '../lib/supabase';
+import { optimizeFile } from '../lib/fileOptimization';
 
 interface BibliotecaManagementProps {
   onBack: () => void;

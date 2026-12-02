@@ -23,7 +23,6 @@ export default function PlanLectorSection({ onBack }: { onBack: () => void }) {
     await load()
   }
 
-  const courses = Array.from(new Set(books.map(b => b.course))).sort()
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-8">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Plus, Trash2, Save, Upload } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 import type { DirectoryMember } from '../lib/supabase';
 
 interface DirectoryManagementProps {

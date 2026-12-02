@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Lock, User, Eye, EyeOff, Shield, ArrowLeft } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { getSiteLogoUrl } from '../lib/siteLogo';
 
 interface AdminLoginProps {

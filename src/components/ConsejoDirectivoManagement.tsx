@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, Upload, Trash2, Plus, X, Edit2, MoveUp, MoveDown } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 
 interface ConsejoDirectivoManagementProps {
   onBack: () => void;
@@ -212,7 +212,7 @@ const ConsejoDirectivoManagement: React.FC<ConsejoDirectivoManagementProps> = ({
       const fileExt = file.name.split('.').pop();
       const fileName = `consejo_directivo/${Date.now()}.${fileExt}`;
 
-      const { data: uploadData, error: uploadError } = await driveRoutesSupabase.storage
+      const { error: uploadError } = await driveRoutesSupabase.storage
         .from('images')
         .upload(fileName, file, { 
           upsert: true,

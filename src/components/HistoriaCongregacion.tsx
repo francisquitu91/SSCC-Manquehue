@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Calendar, Award, MapPin, Users } from 'lucide-react';
+import { ArrowLeft, Calendar, Award, MapPin } from 'lucide-react';
 import FlipCard from './FlipCard';
 
 interface HistoriaCongregacionProps {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Users, ArrowLeft, LogOut, BookOpen, FolderOpen, UserCheck, Heart, Library, ShoppingBag, UtensilsCrossed, Shirt, Clock, CreditCard, Monitor, Calendar, Bell, Users2, Image, HardDrive } from 'lucide-react';
+import { FileText, Users, ArrowLeft, LogOut, FolderOpen, Library, CreditCard, Bell, Users2, Image, HardDrive } from 'lucide-react';
 import { getSiteLogoUrl } from '../lib/siteLogo';
 
 interface AdminDashboardProps {

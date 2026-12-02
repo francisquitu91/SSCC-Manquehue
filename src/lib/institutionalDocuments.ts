@@ -20,6 +20,8 @@ export interface InstitutionalDocumentRecord {
   route_slug?: string | null;
   open_in_fullscreen?: boolean | null;
   is_hidden?: boolean | null;
+  is_recent?: boolean;
+  projection_id?: string;
   database_origin?: DocumentDatabaseOrigin | null;
 }
 
@@ -38,7 +40,6 @@ export interface InstitutionalDocumentProjection {
 }
 
 export interface ProjectedInstitutionalDocument extends InstitutionalDocumentRecord {
-  projection_id?: string;
   source_document_id?: string | null;
   is_projection_orphan?: boolean;
 }

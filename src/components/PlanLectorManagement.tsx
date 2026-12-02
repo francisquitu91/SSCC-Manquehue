@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { fetchPlanBooks, addPlanBook, updatePlanBook, deletePlanBook } from '../lib/planLector'
 import { Save, Plus, Trash2, Edit2, ArrowLeft } from 'lucide-react'
-import { supabase } from '../lib/supabase'
 
 export default function PlanLectorManagement({ onBack }: { onBack: () => void }) {
   const [books, setBooks] = useState<any[]>([])

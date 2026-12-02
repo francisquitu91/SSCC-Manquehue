@@ -1,4 +1,4 @@
-import { driveRoutesSupabase, supabase } from './supabase';
+import { driveRoutesSupabase } from './supabase';
 
 export const NEWS_IMAGES_BUCKET = 'news-images';
 

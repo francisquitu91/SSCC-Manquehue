@@ -58,12 +58,6 @@ const EditorialManagement: React.FC<EditorialManagementProps> = ({ onBack }) => 
     }
   };
 
-  const handleCloseEditor = () => {
-    setShowEditor(false);
-    setEditingEditorial(null);
-    fetchEditorial();
-  };
-
   const handleSaveSuccess = () => {
     setShowEditor(false);
     setEditingEditorial(null);

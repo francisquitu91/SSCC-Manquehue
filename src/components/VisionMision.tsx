@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Target, Eye, Heart, Star } from 'lucide-react';
+import { ArrowLeft, Heart } from 'lucide-react';
 
 interface VisionMisionProps {
   onBack: () => void;

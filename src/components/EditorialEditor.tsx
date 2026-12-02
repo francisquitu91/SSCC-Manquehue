@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { driveRoutesSupabase, EditorialItem } from '../lib/supabase';
+import { driveRoutesSupabase, supabase, EditorialItem } from '../lib/supabase';
 import ImageUploader from './ImageUploader';
 import AdvancedImageManager from './AdvancedImageManager';
 
@@ -111,7 +111,7 @@ const EditorialEditor: React.FC<EditorialEditorProps> = ({ onClose, onSave, edit
       }
     } catch (error) {
       console.error('Error saving editorial:', error);
-      alert(`Error al guardar el editorial: ${error.message || 'Error desconocido'}`);
+      alert(`Error al guardar el editorial: ${error instanceof Error ? error.message : 'Error desconocido'}`);
     } finally {
       setSaving(false);
     }

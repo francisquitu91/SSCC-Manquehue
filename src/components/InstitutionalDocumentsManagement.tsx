@@ -25,6 +25,7 @@ interface Document {
   route_slug: string | null;
   open_in_fullscreen: boolean;
   is_hidden: boolean;
+  is_recent?: boolean;
 }
 
 interface DocumentForm {
@@ -112,10 +113,6 @@ const InstitutionalDocumentsManagement: React.FC<InstitutionalDocumentsManagemen
 
   const getDocumentsInCategory = (category: string) => {
     return sortDocuments(documents.filter((doc) => getBaseCategory(doc.category) === category));
-  };
-
-  const getRecentDocumentsInCategory = (category: string) => {
-    return getDocumentsInCategory(category).filter((doc) => isInstitutionalDocumentRecent(doc));
   };
 
   const getRegularDocumentsInCategory = (category: string) => {

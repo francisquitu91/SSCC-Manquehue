@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
-import { Upload, X, Image as ImageIcon, Edit2, Trash2, MoveUp, MoveDown } from 'lucide-react';
+import { Upload, Image as ImageIcon, Edit2, Trash2, MoveUp, MoveDown } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { NewsImage } from '../lib/supabase';
+
+interface NewsImage {
+  url: string;
+  caption: string;
+  position: number;
+}
 
 interface ContentImagesManagerProps {
   images: NewsImage[];
@@ -33,7 +38,7 @@ export default function ContentImagesManager({
         const fileExt = file.name.split('.').pop();
         const fileName = `${folderName}/${Math.random()}.${fileExt}`;
 
-        const { error: uploadError, data } = await supabase.storage
+        const { error: uploadError } = await supabase.storage
           .from(bucketName)
           .upload(fileName, file, {
             cacheControl: '3600',

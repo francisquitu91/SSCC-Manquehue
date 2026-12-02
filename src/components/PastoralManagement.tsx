@@ -10,7 +10,7 @@ const PastoralManagement: React.FC<PastoralManagementProps> = ({ onBack }) => {
   const [coreMembers, setCoreMembers] = useState<any[]>([]);
   const [teachers, setTeachers] = useState<any[]>([]);
   const [photos, setPhotos] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);

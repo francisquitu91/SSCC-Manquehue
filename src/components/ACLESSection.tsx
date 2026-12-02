@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Trophy } from 'lucide-react';
-import ACLESCard from './ACLESCard';
 
 interface ACLESSectionProps {
   onBack: () => void;
@@ -12,25 +11,6 @@ const ACLESSection: React.FC<ACLESSectionProps> = ({ onBack }) => {
   React.useEffect(() => {
     setIsVisible(true);
   }, []);
-
-  const deportivas = [
-    'Fútbol',
-    'Hockey',
-    'Rugby',
-    'Voleibol',
-    'Cheerleader'
-  ];
-
-  const artisticas = [
-    'Taller de arte',
-    'Taller de Electroacústica'
-  ];
-
-  const cientificas = [
-    'Ecología',
-    'Robótica',
-    'Ajedrez'
-  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">

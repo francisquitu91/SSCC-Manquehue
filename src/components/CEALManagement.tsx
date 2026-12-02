@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Save, X, Upload, Trash2, Edit2, Plus, Loader2, AlertCircle } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { ArrowLeft, Save, X, Upload, Trash2, Edit2, Loader2, AlertCircle } from 'lucide-react';
+import { driveRoutesSupabase } from '../lib/supabase';
 import { optimizeFile } from '../lib/fileOptimization';
 
 interface CEALManagementProps {
@@ -10,7 +10,7 @@ interface CEALManagementProps {
 const CEALManagement: React.FC<CEALManagementProps> = ({ onBack }) => {
   const [members, setMembers] = useState<any[]>([]);
   const [photos, setPhotos] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit3, Trash2, Eye, Calendar, Image, Video, ArrowLeft } from 'lucide-react';
+import { Plus, Edit3, Trash2, Calendar, Image, Video, ArrowLeft } from 'lucide-react';
 import { driveRoutesSupabase, supabase, NewsItem } from '../lib/supabase';
 import NewsEditor from './NewsEditor';
 
@@ -76,12 +76,6 @@ const NewsManagement: React.FC<NewsManagementProps> = ({ onBack }) => {
       console.error('Error deleting news:', error);
       alert('Error al eliminar la noticia');
     }
-  };
-
-  const handleCloseEditor = () => {
-    setShowEditor(false);
-    setEditingNews(null);
-    fetchNews();
   };
 
   const handleSaveSuccess = () => {

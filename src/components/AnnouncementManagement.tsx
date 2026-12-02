@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Bell, Save, Upload, Trash2, ArrowLeft, Eye, EyeOff } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 import { optimizeFile } from '../lib/fileOptimization';
 
 interface AnnouncementData {

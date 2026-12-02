@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Upload, CheckCircle, FileText } from 'lucide-react';
+import { CheckCircle, FileText } from 'lucide-react';
 import { optimizeFile } from '../lib/fileOptimization';
 
 /**

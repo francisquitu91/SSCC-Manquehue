@@ -25,7 +25,7 @@ const CEALSection: React.FC<CEALSectionProps> = ({ onBack }) => {
   const [members, setMembers] = useState<CEALMember[]>([]);
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [currentPhotoIndex, setCurrentPhotoIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [isVisible, setIsVisible] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });

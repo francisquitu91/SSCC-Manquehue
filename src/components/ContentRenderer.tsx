@@ -13,7 +13,6 @@ type Props = {
 export function ContentRenderer({ 
   contentId, 
   content,
-  contentType, 
   className = '', 
   showImages = true 
 }: Props) {
@@ -225,7 +224,7 @@ export function SimpleContentRenderer({
 }
 
 // Hook personalizado para obtener solo la imagen principal
-export function usePrimaryImage(contentId: string | null, contentType?: 'news' | 'editorial') {
+export function usePrimaryImage(contentId: string | null, _contentType?: 'news' | 'editorial') {
   const [primaryImageUrl, setPrimaryImageUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 

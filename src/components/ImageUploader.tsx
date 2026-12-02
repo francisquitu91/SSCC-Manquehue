@@ -64,7 +64,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       console.log('All uploads completed:', uploadedUrls);
     } catch (error) {
       console.error('Error uploading images:', error);
-      alert(`Error al subir imágenes: ${error.message || 'Error desconocido'}`);
+      alert(`Error al subir imágenes: ${error instanceof Error ? error.message : 'Error desconocido'}`);
     } finally {
       setUploading(false);
     }

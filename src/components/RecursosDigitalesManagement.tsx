@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, Trash2, X, Upload, FileText, Download } from 'lucide-react';
-import { driveRoutesSupabase } from '../lib/supabase';
+import { driveRoutesSupabase, supabase } from '../lib/supabase';
 
 interface RecursosDigitalesManagementProps {
   onBack: () => void;

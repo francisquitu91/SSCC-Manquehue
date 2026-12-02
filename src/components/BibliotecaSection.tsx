@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, BookOpen, Search, Globe, FileText, Download, ExternalLink } from 'lucide-react';
+import { ArrowLeft, BookOpen, Search, Globe, FileText, ExternalLink } from 'lucide-react';
 import { driveRoutesSupabase, supabase } from '../lib/supabase';
 
 interface BibliotecaSectionProps {

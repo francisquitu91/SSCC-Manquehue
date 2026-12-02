@@ -12,12 +12,7 @@ import {
   AlignCenter, 
   AlignRight,
   Save,
-  Plus,
   X,
-  Upload,
-  Eye,
-  Edit3,
-  Trash2,
   Link as LinkIcon,
   Unlink
 } from 'lucide-react';
@@ -151,7 +146,7 @@ const NewsEditor: React.FC<NewsEditorProps> = ({ onClose, onSave, editingNews })
       }
     } catch (error) {
       console.error('Error saving news:', error);
-      alert(`Error al guardar la noticia: ${error.message || 'Error desconocido'}`);
+      alert(`Error al guardar la noticia: ${error instanceof Error ? error.message : 'Error desconocido'}`);
     } finally {
       setSaving(false);
     }

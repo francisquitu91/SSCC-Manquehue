@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Plus, Trash2, Save, X, ArrowLeft } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { Calendar, Trash2, Save, X, ArrowLeft } from 'lucide-react';
+import { driveRoutesSupabase } from '../lib/supabase';
 
 interface Fecha {
   id?: number;

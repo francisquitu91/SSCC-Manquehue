@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, Trash2, Plus, X, Edit } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 
 interface AdmisionManagementProps {
   onBack: () => void;
@@ -20,11 +20,6 @@ interface Vacante {
   curso: string;
   vacantes: number;
   order_index: number;
-}
-
-interface VacanteFecha {
-  id?: number;
-  fecha_actualizacion: string;
 }
 
 const AdmisionManagement: React.FC<AdmisionManagementProps> = ({ onBack }) => {

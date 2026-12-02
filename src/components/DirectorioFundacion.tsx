@@ -18,7 +18,6 @@ interface MiembroEquipo {
 
 const BUCKET = 'images';
 const JSON_PATH = 'fundacion_directorio/data.json';
-const PHOTO_FOLDER = 'fundacion_directorio';
 
 const DirectorioFundacion: React.FC = () => {
   const [data, setData] = useState<FundacionData | null>(null);

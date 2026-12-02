@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Upload, Trash2, Star, StarOff, AlignLeft, AlignCenter, AlignRight, MoveUp, MoveDown, Edit2, Save, X } from 'lucide-react'
+import { Upload, Trash2, Star, StarOff, MoveUp, MoveDown, Edit2, Save, X } from 'lucide-react'
 import type { ContentImage } from '../lib/contentImages'
 import { getNewsImagePathFromUrl, removeNewsImages, uploadNewsImage } from '../lib/newsImagesStorage'
 import { 

@@ -1,30 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Calendar, Users } from 'lucide-react';
-import DirectoryCarousel, { DirectoryItem } from './DirectoryCarousel';
 import FlipCard from './FlipCard';
-import { supabase } from '../lib/supabase';
-import type { DirectoryMember } from '../lib/supabase';
 import { getSiteLogoUrl } from '../lib/siteLogo';
 
 interface HistoriaColegioProps {
   onBack: () => void;
 }
 
-interface HistoriaColegioPropsExtended extends HistoriaColegioProps {
-  // no change to caller; we will check global window.__scrollTo instead
-}
-
 const HistoriaColegio: React.FC<HistoriaColegioProps> = ({ onBack }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeTimelineColegio, setActiveTimelineColegio] = useState(0);
-  const [directoryMembers, setDirectoryMembers] = useState<DirectoryItem[]>([]);
-  const [rectoriaMembers, setRectoriaMembers] = useState<DirectoryItem[]>([]);
-  const [loading, setLoading] = useState(true);
   const [logoUrl, setLogoUrl] = useState<string>('');
 
   useEffect(() => {
     setIsVisible(true);
-    fetchDirectoryMembers();
     fetchLogo();
     // If navigation requested a scroll target, perform it after mount
     setTimeout(() => {
@@ -48,37 +37,6 @@ const HistoriaColegio: React.FC<HistoriaColegioProps> = ({ onBack }) => {
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
       window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
-
-  const fetchDirectoryMembers = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('directory_members')
-        .select('*')
-        .order('order_index', { ascending: true });
-      if (error) throw error;
-
-      const directorio = (data || [])
-        .filter((m: DirectoryMember) => m.category === 'directorio')
-        .map((m: DirectoryMember) => ({
-          name: `${m.name} - ${m.position}`,
-          photoUrl: m.photo_url || 'https://via.placeholder.com/150'
-        }));
-
-      const rectoria = (data || [])
-        .filter((m: DirectoryMember) => m.category === 'rectoria')
-        .map((m: DirectoryMember) => ({
-          name: `${m.name} - ${m.position}`,
-          photoUrl: m.photo_url || 'https://via.placeholder.com/150'
-        }));
-
-      setDirectoryMembers(directorio);
-      setRectoriaMembers(rectoria);
-    } catch (error) {
-      console.error('Error fetching directory members:', error);
-    } finally {
-      setLoading(false);
     }
   };
 

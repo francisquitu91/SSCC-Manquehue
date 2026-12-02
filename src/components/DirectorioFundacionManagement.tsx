@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 import { Trash2, Edit2, Save, X, Plus, MoveUp, MoveDown } from 'lucide-react';
 
 interface FundacionData {
@@ -110,7 +110,7 @@ const DirectorioFundacionManagement: React.FC<{ onBack: () => void }> = ({ onBac
       const fileExt = file.name.split('.').pop();
       const fileName = `equipo_fundacion/${Date.now()}.${fileExt}`;
 
-      const { data: uploadData, error: uploadError } = await driveRoutesSupabase.storage
+      const { error: uploadError } = await driveRoutesSupabase.storage
         .from('images')
         .upload(fileName, file, { 
           upsert: true,

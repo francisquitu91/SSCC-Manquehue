@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Clock, Download, FileText, Calendar, ArrowLeft } from 'lucide-react';
+import { Clock, Download, Calendar, ArrowLeft } from 'lucide-react';
 import { driveRoutesSupabase, supabase } from '../lib/supabase';
 
 interface DocumentoHorario {
@@ -17,15 +17,6 @@ interface HorariosSectionProps {
 const HorariosSection: React.FC<HorariosSectionProps> = ({ onBack }) => {
   const [documentos, setDocumentos] = useState<DocumentoHorario[]>([]);
   const [loading, setLoading] = useState(true);
-
-  // Categorías de horarios
-  const categorias = [
-    'Horarios Primer Ciclo',
-    'Horarios Segundo Ciclo',
-    'Horarios Enseñanza Media Menor',
-    'Horarios Educación Media Superior',
-    'Horarios ACLEs'
-  ];
 
   useEffect(() => {
     fetchDocumentos();

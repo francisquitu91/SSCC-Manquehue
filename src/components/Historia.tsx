@@ -10,7 +10,6 @@ interface HistoriaProps {
 }
 
 const Historia: React.FC<HistoriaProps> = ({ onBack }) => {
-  const [activeTimeline, setActiveTimeline] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [directoryMembers, setDirectoryMembers] = useState<DirectoryItem[]>([]);
   const [rectoriaMembers, setRectoriaMembers] = useState<DirectoryItem[]>([]);
@@ -37,13 +36,11 @@ const Historia: React.FC<HistoriaProps> = ({ onBack }) => {
 
   const fetchDirectoryMembers = async () => {
     try {
-      // Intentar leer del servidor secundario (antiguo) primero
       let result = await supabase
         .from('directory_members')
         .select('*')
         .order('order_index', { ascending: true });
 
-      // Si falla o no hay datos, usar servidor principal
       if (result.error || !result.data || result.data.length === 0) {
         console.log('Fallback a servidor principal para directory_members');
         result = await driveRoutesSupabase
@@ -54,19 +51,17 @@ const Historia: React.FC<HistoriaProps> = ({ onBack }) => {
 
       if (result.error) throw result.error;
       const data = result.data;
-
       const directorio = (data || [])
-        .filter((m: DirectoryMember) => m.category === 'directorio')
-        .map((m: DirectoryMember) => ({
-          name: `${m.name} - ${m.position}`,
-          photoUrl: m.photo_url || 'https://via.placeholder.com/150'
+        .filter((member: DirectoryMember) => member.category === 'directorio')
+        .map((member: DirectoryMember) => ({
+          name: `${member.name} - ${member.position}`,
+          photoUrl: member.photo_url || 'https://via.placeholder.com/150'
         }));
-
       const rectoria = (data || [])
-        .filter((m: DirectoryMember) => m.category === 'rectoria')
-        .map((m: DirectoryMember) => ({
-          name: `${m.name} - ${m.position}`,
-          photoUrl: m.photo_url || 'https://via.placeholder.com/150'
+        .filter((member: DirectoryMember) => member.category === 'rectoria')
+        .map((member: DirectoryMember) => ({
+          name: `${member.name} - ${member.position}`,
+          photoUrl: member.photo_url || 'https://via.placeholder.com/150'
         }));
 
       setDirectoryMembers(directorio);
@@ -77,40 +72,6 @@ const Historia: React.FC<HistoriaProps> = ({ onBack }) => {
       setLoading(false);
     }
   };
-
-  // Historia de la Congregación
-  const timelineEventsCongregacion = [
-    {
-      year: '1800',
-      title: 'Fundación en Poitiers',
-      description: 'La Congregación de los Sagrados Corazones fue fundada por Pierre Coudrin y Henriette Aymer de la Chevalerie en la ciudad francesa de Poitiers durante la Revolución francesa. Nació del ardor misionero de estos fundadores que, en medio de la persecución, concibieron una comunidad de religiosos y religiosas dedicada a propagar la devoción a los Sagrados Corazones de Jesús y María.',
-      icon: <Calendar className="w-6 h-6" />
-    },
-    {
-      year: '1800 (Navidad)',
-      title: 'Primer Voto Perpetuo',
-      description: 'En la Nochebuena de 1800, Pierre Coudrin realizó los primeros votos perpetuos, mientras que Henriette y cuatro compañeras también pronunciaron sus votos. Este evento marcó el inicio oficial de la Congregación en la ciudad de París, en la calle Picpus, que se convirtió en el centro espiritual de la nueva comunidad religiosa.',
-      icon: <Award className="w-6 h-6" />
-    },
-    {
-      year: '1817',
-      title: 'Aprobación Pontificia',
-      description: 'El Papa Pío VII otorga la aprobación formal de la Congregación, reconociendo oficialmente su misión y su carisma. Con esta aprobación, la comunidad comienza su expansión internacional, estableciendo seminarios y colegios en diversas ciudades y regiones del mundo.',
-      icon: <MapPin className="w-6 h-6" />
-    },
-    {
-      year: '1825',
-      title: 'Expansión Misionera',
-      description: 'La Santa Sede confía a la Congregación la evangelización de las islas Sandwich (Hawái). Un año después, el primer grupo de misioneros de los Sagrados Corazones parte hacia el Pacífico para llevar la fe cristiana a los isleños, iniciando así una presencia misionera que se extendería a múltiples continentes.',
-      icon: <Users className="w-6 h-6" />
-    },
-    {
-      year: '1837',
-      title: 'Legado del Fundador',
-      description: 'Con la muerte del Padre Pierre Coudrin, concluye una era de la historia de la Congregación. Sin embargo, su legado perdura: la comunidad ha crecido significativamente bajo su liderazgo espiritual y continúa expandiendo su misión evangelizadora. Hoy, la Congregación se extiende por más de 30 países en 5 continentes con más de 1,100 religiosos.',
-      icon: <Award className="w-6 h-6" />
-    }
-  ];
 
   // Historia del Colegio (duplicada para edición independiente)
   const timelineEventsColegio = [
@@ -146,7 +107,6 @@ const Historia: React.FC<HistoriaProps> = ({ onBack }) => {
     }
   ];
 
-  const [activeTimelineCongregacion, setActiveTimelineCongregacion] = useState(0);
   const [activeTimelineColegio, setActiveTimelineColegio] = useState(0);
 
   return (

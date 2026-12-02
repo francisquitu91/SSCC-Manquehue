@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Users, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Users } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 interface DepartamentoOrientacionSectionProps {

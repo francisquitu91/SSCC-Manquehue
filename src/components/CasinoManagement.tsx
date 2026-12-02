@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowLeft, Save, X, Upload, FileText, Trash2 } from 'lucide-react';
-import { driveRoutesSupabase, supabase } from '../lib/supabase';
+import { driveRoutesSupabase } from '../lib/supabase';
 import { optimizeFile } from '../lib/fileOptimization';
 
 interface CasinoManagementProps {
