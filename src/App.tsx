@@ -610,20 +610,6 @@ function App() {
           <div className="text-left max-w-4xl">
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <AnnouncementInfoSection />
-              
-              <button
-                onClick={() => {
-                  const newsSection = document.getElementById('news-section');
-                  if (newsSection) {
-                    newsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }
-                }}
-                className="group relative inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-white bg-transparent border-2 border-white rounded-none overflow-hidden transition-all duration-300 hover:bg-white hover:text-gray-800 drop-shadow-lg uppercase tracking-wide"
-              >
-                <span className="relative z-10 flex items-center">
-                  NOTICIAS
-                </span>
-              </button>
             </div>
           </div>
         </main>
