@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X, FileText, Download } from 'lucide-react';
 import { driveRoutesSupabase } from '../lib/supabase';
 import { handleProtectedDownload } from '../lib/downloadRateLimit';
@@ -22,6 +22,7 @@ export default function AnnouncementPopup() {
   const [announcement, setAnnouncement] = useState<AnnouncementData | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isImageOpen, setIsImageOpen] = useState(false);
+  const hasShownThisLoad = useRef(false);
 
   useEffect(() => {
     fetchAnnouncement();
@@ -46,18 +47,10 @@ export default function AnnouncementPopup() {
         return;
       }
 
-      if (data && data.length > 0 && data[0].is_active) {
-        // Reopen when the same announcement record has been updated.
-        const lastSeenId = localStorage.getItem('lastSeenAnnouncementId');
-        const lastSeenUpdatedAt = localStorage.getItem('lastSeenAnnouncementUpdatedAt');
-        const hasSeenSameVersion = data[0].updated_at
-          ? lastSeenId === data[0].id.toString() && lastSeenUpdatedAt === data[0].updated_at
-          : lastSeenId === data[0].id.toString();
-
-        if (!hasSeenSameVersion) {
-          setAnnouncement(data[0]);
-          setIsVisible(true);
-        }
+      if (data && data.length > 0 && data[0].is_active && !hasShownThisLoad.current) {
+        hasShownThisLoad.current = true;
+        setAnnouncement(data[0]);
+        setIsVisible(true);
       }
     } catch (error) {
       console.error('Error fetching announcement:', error);
@@ -65,12 +58,6 @@ export default function AnnouncementPopup() {
   };
 
   const handleClose = () => {
-    if (announcement) {
-      localStorage.setItem('lastSeenAnnouncementId', announcement.id.toString());
-      if (announcement.updated_at) {
-        localStorage.setItem('lastSeenAnnouncementUpdatedAt', announcement.updated_at);
-      }
-    }
     setIsVisible(false);
   };
 
