@@ -79,7 +79,7 @@ export default function AnnouncementPopup() {
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-50 p-4 sm:hidden">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div style={{ backgroundColor: '#20335f' }} className="px-6 py-5 flex items-center justify-between rounded-t-2xl">
