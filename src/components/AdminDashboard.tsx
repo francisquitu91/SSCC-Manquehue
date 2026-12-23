@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Users, ArrowLeft, LogOut, FolderOpen, Library, CreditCard, Bell, Users2, Image, HardDrive } from 'lucide-react';
+import { FileText, Users, ArrowLeft, LogOut, FolderOpen, Library, CreditCard, Bell, Users2, Image, HardDrive, MousePointerClick } from 'lucide-react';
 import { getSiteLogoUrl } from '../lib/siteLogo';
 
 interface AdminDashboardProps {
@@ -77,11 +77,19 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate, onLogout })
     },
     {
       id: 'announcement-management',
-      title: 'Anuncio Popup',
-      description: 'Gestionar anuncio emergente para usuarios',
+      title: 'Popup emergente',
+      description: 'Gestionar el anuncio popup independiente',
       icon: <Bell className="w-8 h-8" />,
       color: 'bg-red-600 hover:bg-red-700',
       iconBg: 'bg-red-100 text-red-600'
+    },
+    {
+      id: 'landing-button-management',
+      title: 'Botón de la portada',
+      description: 'Gestionar el botón independiente de la landing',
+      icon: <MousePointerClick className="w-8 h-8" />,
+      color: 'bg-sky-600 hover:bg-sky-700',
+      iconBg: 'bg-sky-100 text-sky-600'
     },
     {
       id: 'comunidad-management',

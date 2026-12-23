@@ -15,6 +15,7 @@ interface AnnouncementData {
   image_enabled?: boolean;
   link_url?: string | null;
   link_text?: string | null;
+  updated_at?: string | null;
 }
 
 export default function AnnouncementPopup() {
@@ -46,9 +47,14 @@ export default function AnnouncementPopup() {
       }
 
       if (data && data.length > 0 && data[0].is_active) {
-        // Check if user has already seen this announcement
+        // Reopen when the same announcement record has been updated.
         const lastSeenId = localStorage.getItem('lastSeenAnnouncementId');
-        if (lastSeenId !== data[0].id.toString()) {
+        const lastSeenUpdatedAt = localStorage.getItem('lastSeenAnnouncementUpdatedAt');
+        const hasSeenSameVersion = data[0].updated_at
+          ? lastSeenId === data[0].id.toString() && lastSeenUpdatedAt === data[0].updated_at
+          : lastSeenId === data[0].id.toString();
+
+        if (!hasSeenSameVersion) {
           setAnnouncement(data[0]);
           setIsVisible(true);
         }
@@ -61,6 +67,9 @@ export default function AnnouncementPopup() {
   const handleClose = () => {
     if (announcement) {
       localStorage.setItem('lastSeenAnnouncementId', announcement.id.toString());
+      if (announcement.updated_at) {
+        localStorage.setItem('lastSeenAnnouncementUpdatedAt', announcement.updated_at);
+      }
     }
     setIsVisible(false);
   };

@@ -26,8 +26,8 @@ export default function AnnouncementInfoSection() {
       const { data, error } = await driveRoutesSupabase
         .from('announcement_popup')
         .select('*')
-        .order('id', { ascending: true })
-        .limit(1);
+        .eq('id', 5)
+        .maybeSingle();
 
       if (error && error.code !== 'PGRST116') {
         console.error('Error fetching announcement info:', error);
@@ -35,8 +35,8 @@ export default function AnnouncementInfoSection() {
         return;
       }
 
-      if (data && data.length > 0 && data[0].is_active) {
-        setAnnouncement(data[0]);
+      if (data && data.is_active) {
+        setAnnouncement(data);
       } else {
         setAnnouncement(null);
       }

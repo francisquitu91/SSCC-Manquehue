@@ -71,6 +71,57 @@ const UniformesEscolaresSection: React.FC<UniformesEscolaresProps> = ({ onBack }
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Venta de uniformes Acciona */}
+        <section className={`mb-12 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div className="grid lg:grid-cols-2">
+              <div className="p-6 sm:p-8 flex flex-col justify-center order-2 lg:order-1">
+                <h2 className="text-3xl font-bold text-[#2E3A87] mb-4">Uniformes disponibles en Acciona</h2>
+                <div className="space-y-4 text-gray-700 leading-relaxed">
+                  <p>
+                    El uniforme del colegio se vende en la oficina de Acciona que estará abierta todos los días hasta el viernes 15 de enero en el horario de 9:00 a 13:00 hrs.
+                  </p>
+                  <p>
+                    Volveremos a abrir el lunes 22 de febrero en el mismo horario. A partir del lunes 1 de marzo retomaremos el horario normal de 8:00 a 14:00 hrs.
+                  </p>
+                  <p>
+                    También puedes comprar tus uniformes en{' '}
+                    <a
+                      href="https://www.accionauniformes.cl/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-indigo-700 underline hover:text-indigo-900"
+                    >
+                      www.accionauniformes.cl
+                    </a>
+                    {' '}con retiro en tienda o despacho a domicilio.
+                  </p>
+                </div>
+                <a
+                  href="https://www.accionauniformes.cl/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 w-full sm:w-fit inline-flex items-center justify-center rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 transition-colors"
+                >
+                  Comprar en Acciona
+                </a>
+              </div>
+              <a
+                href="https://www.accionauniformes.cl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="order-1 lg:order-2 block bg-gray-100"
+              >
+                <img
+                  src="https://i.postimg.cc/9ft7mFhd/ayudamutuadisenosintitulo1953.png"
+                  alt="Uniformes Acciona"
+                  className="w-full h-full min-h-64 object-contain"
+                />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* Descripción */}
         <div className={`mb-12 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden">

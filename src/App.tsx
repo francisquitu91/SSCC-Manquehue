@@ -48,6 +48,8 @@ import FechasImportantesManagement from './components/FechasImportantesManagemen
 import AnnouncementPopup from './components/AnnouncementPopup';
 import AnnouncementInfoSection from './components/AnnouncementInfoSection';
 import AnnouncementManagement from './components/AnnouncementManagement';
+import AccionaUniformesSection from './components/AccionaUniformesSection';
+import LandingButtonManagement from './components/LandingButtonManagement';
 import LogoManagement from './components/LogoManagement';
 import StorageOptimizer from './components/StorageOptimizer';
 import MapSection from './components/MapSection';
@@ -129,6 +131,7 @@ const PAGE_PATHS: Record<string, string> = {
   'fechas-importantes-management': '/admin/fechas-importantes',
   'valores-management': '/admin/valores',
   'announcement-management': '/admin/anuncios',
+  'landing-button-management': '/admin/boton-portada',
   'logo-management': '/admin/logo',
   'storage-optimizer': '/admin/storage-optimizer',
   'departamento-orientacion-management': '/admin/departamento-orientacion',
@@ -488,6 +491,9 @@ function App() {
   if (currentPage === 'announcement-management') {
     return <AnnouncementManagement onBack={handleBackToAdmin} />;
   }
+  if (currentPage === 'landing-button-management') {
+    return <LandingButtonManagement onBack={handleBackToAdmin} />;
+  }
 
   if (currentPage === 'logo-management') {
     return <LogoManagement onNavigate={setCurrentPage} />;
@@ -623,6 +629,8 @@ function App() {
       </div>
       </div>
 
+      {/* Uniformes Acciona */}
+      <AccionaUniformesSection />
 
       {/* Sección ¿Por qué elegir Sagrados Corazones de Manquehue? */}
       <ColegioInfoSection />
